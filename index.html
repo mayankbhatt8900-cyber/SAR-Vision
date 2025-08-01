@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAR-Vision - Disaster Response Drone Dashboard</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-12">
+                    <h1 class="header-title">
+                        <i class="fas fa-drone me-3"></i>
+                        SAR-Vision – Rescue Drone App
+                    </h1>
+                    <p class="header-subtitle">Emergency Response Command Center</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Fire Detection Card -->
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="dashboard-card fire-detection" data-feature="fire">
+                        <div class="card-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Fire Detection</h3>
+                            <p class="card-description">Real-time thermal imaging and fire detection algorithms</p>
+                            <div class="card-status">
+                                <span class="status-indicator status-active"></span>
+                                <span class="status-text">Active Monitoring</span>
+                            </div>
+                        </div>
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <i class="fas fa-fire"></i>
+                                <span>View Fire Detection</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Human Detection Card -->
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="dashboard-card human-detection" data-feature="human">
+                        <div class="card-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Human Detection</h3>
+                            <p class="card-description">Advanced AI-powered human recognition and tracking</p>
+                            <div class="card-status">
+                                <span class="status-indicator status-active"></span>
+                                <span class="status-text">Scanning Area</span>
+                            </div>
+                        </div>
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <i class="fas fa-user"></i>
+                                <span>View Human Detection</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GPS Tracking Card -->
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="dashboard-card gps-tracking" data-feature="gps">
+                        <div class="card-icon">
+                            <i class="fas fa-satellite"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">GPS Tracking</h3>
+                            <div class="gps-coords">
+                                <div class="coord-item">
+                                    <span class="coord-label">Lat:</span>
+                                    <span id="latitude" class="coord-value">40.7128</span>
+                                </div>
+                                <div class="coord-item">
+                                    <span class="coord-label">Lng:</span>
+                                    <span id="longitude" class="coord-value">-74.0060</span>
+                                </div>
+                                <div class="coord-item">
+                                    <span class="coord-label">Alt:</span>
+                                    <span id="altitude" class="coord-value">150m</span>
+                                </div>
+                            </div>
+                            <div class="card-status">
+                                <span class="status-indicator status-active"></span>
+                                <span class="status-text">GPS Locked</span>
+                            </div>
+                        </div>
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <i class="fas fa-satellite"></i>
+                                <span>View GPS Tracking</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aid Drop Card -->
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="dashboard-card aid-drop" data-feature="aid">
+                        <div class="card-icon">
+                            <i class="fas fa-helicopter"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Aid Drop</h3>
+                            <p class="card-description">Emergency supply deployment and delivery coordination</p>
+                            <button class="action-btn aid-drop-btn" onclick="dashboard.deployAidDrop()">
+                                <i class="fas fa-parachute-box"></i>
+                                Deploy Aid
+                            </button>
+                            <div class="card-status">
+                                <span class="status-indicator status-standby"></span>
+                                <span class="status-text">Ready for Deploy</span>
+                            </div>
+                        </div>
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <i class="fas fa-helicopter"></i>
+                                <span>Manage Aid Drop</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Camera Feed Card -->
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="dashboard-card camera-feed" data-feature="camera">
+                        <div class="card-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Live Camera Feed</h3>
+                            <p class="card-description">High-definition real-time video streaming</p>
+                            <div class="card-status">
+                                <span class="status-indicator status-active"></span>
+                                <span class="status-text">Streaming Live</span>
+                            </div>
+                        </div>
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <i class="fas fa-camera"></i>
+                                <span>View Live Feed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission Control Card -->
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="dashboard-card mission-control" data-feature="mission">
+                        <div class="card-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Mission Control</h3>
+                            <button class="action-btn mission-log-btn" onclick="dashboard.addMissionLog()">
+                                <i class="fas fa-plus"></i>
+                                Add Mission Log
+                            </button>
+                            <div id="mission-count" class="mission-counter">
+                                Missions: 0
+                            </div>
+                            <div class="card-status">
+                                <span class="status-indicator status-active"></span>
+                                <span class="status-text">Mission Active</span>
+                            </div>
+                        </div>
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <i class="fas fa-clipboard-list"></i>
+                                <span>View Mission Logs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solar Power Card -->
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="dashboard-card solar-power" data-feature="solar">
+                        <div class="card-icon">
+                            <i class="fas fa-solar-panel"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Solar Power</h3>
+                            <div class="battery-display">
+                                <div class="battery-info">
+                                    <span>Battery: <span id="battery-percentage">45</span>%</span>
+                                </div>
+                                <div class="battery-bar">
+                                    <div id="battery-fill" class="battery-fill" style="width: 45%"></div>
+                                </div>
+                            </div>
+                            <button class="action-btn solar-charge-btn" onclick="dashboard.toggleSolarCharge()" id="solar-btn">
+                                <i class="fas fa-sun"></i>
+                                Start Charging
+                            </button>
+                            <div class="card-status">
+                                <span class="status-indicator status-standby"></span>
+                                <span class="status-text">Solar Ready</span>
+                            </div>
+                        </div>
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <i class="fas fa-solar-panel"></i>
+                                <span>Manage Solar Power</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Eco Impact Meter Card -->
+                <div class="col-lg-6 col-md-12">
+                    <div class="dashboard-card eco-impact" data-feature="eco">
+                        <div class="card-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">🌱 Eco Impact Meter</h3>
+                            <div class="eco-stats">
+                                <div class="stat-item">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-cloud"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <div class="stat-label">CO₂ Saved</div>
+                                        <div class="stat-value" id="co2-saved">45 kg</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <div class="stat-label">Rescue Efficiency</div>
+                                        <div class="stat-value" id="rescue-efficiency">92%</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-status">
+                                <span class="status-indicator status-active"></span>
+                                <span class="status-text">Eco Systems Active</span>
+                            </div>
+                        </div>
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <i class="fas fa-leaf"></i>
+                                <span>View Eco Impact</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disaster Alerts Card -->
+                <div class="col-lg-6 col-md-12">
+                    <div class="dashboard-card disaster-alerts" data-feature="alerts">
+                        <div class="card-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">⚠️ Active Disaster Alerts</h3>
+                            <div class="alert-list" id="disaster-alerts">
+                                <div class="alert-item">
+                                    <span class="alert-type earthquake">🌍 Earthquake</span>
+                                    <span class="alert-location">Sector 7-Alpha</span>
+                                </div>
+                                <div class="alert-item">
+                                    <span class="alert-type flood">🌊 Flood Warning</span>
+                                    <span class="alert-location">Zone Beta-3</span>
+                                </div>
+                                <div class="alert-item">
+                                    <span class="alert-type fire">🔥 Wildfire</span>
+                                    <span class="alert-location">District Gamma</span>
+                                </div>
+                            </div>
+                            <div class="card-status">
+                                <span class="status-indicator status-active"></span>
+                                <span class="status-text" id="alert-count">3 Active Alerts</span>
+                            </div>
+                        </div>
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>View All Alerts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="footer-text">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        SAR-Vision Disaster Response System - Emergency Operations Dashboard
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Drone POV Modals -->
+    <div class="modal fade" id="fireDetectionModal" tabindex="-1" aria-labelledby="fireDetectionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content drone-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="fireDetectionModalLabel">
+                        <i class="fas fa-fire"></i> Fire Detection - Drone POV
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="drone-feed-container">
+                        <div class="live-indicator">
+                            <span class="live-dot"></span>
+                            🟢 LIVE
+                        </div>
+                        <svg class="drone-pov-image" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#4682B4;stop-opacity:1" />
+                                </linearGradient>
+                                <radialGradient id="fireCore" cx="50%" cy="80%" r="60%">
+                                    <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+                                    <stop offset="20%" style="stop-color:#FFFF00;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#FF4500;stop-opacity:0.9" />
+                                    <stop offset="80%" style="stop-color:#8B0000;stop-opacity:0.7" />
+                                    <stop offset="100%" style="stop-color:#000000;stop-opacity:0.3" />
+                                </radialGradient>
+                                <radialGradient id="smokeGradient" cx="50%" cy="100%" r="80%">
+                                    <stop offset="0%" style="stop-color:#696969;stop-opacity:0.8" />
+                                    <stop offset="50%" style="stop-color:#A9A9A9;stop-opacity:0.6" />
+                                    <stop offset="100%" style="stop-color:#D3D3D3;stop-opacity:0.2" />
+                                </radialGradient>
+                            </defs>
+                            
+                            <!-- Sky with haze -->
+                            <rect width="800" height="600" fill="url(#skyGradient)"/>
+                            <rect width="800" height="300" fill="#D2B48C" opacity="0.3"/>
+                            
+                            <!-- Dense forest canopy -->
+                            <rect x="0" y="350" width="800" height="250" fill="#0B4D0B"/>
+                            
+                            <!-- Forest texture with individual trees -->
+                            <circle cx="50" cy="420" r="25" fill="#228B22"/>
+                            <circle cx="80" cy="440" r="20" fill="#006400"/>
+                            <circle cx="120" cy="430" r="30" fill="#228B22"/>
+                            <circle cx="160" cy="450" r="22" fill="#006400"/>
+                            <circle cx="200" cy="435" r="28" fill="#228B22"/>
+                            <circle cx="240" cy="455" r="25" fill="#006400"/>
+                            <circle cx="280" cy="425" r="32" fill="#228B22"/>
+                            
+                            <!-- More trees on right side (unaffected) -->
+                            <circle cx="580" cy="430" r="28" fill="#228B22"/>
+                            <circle cx="620" cy="445" r="24" fill="#006400"/>
+                            <circle cx="660" cy="435" r="30" fill="#228B22"/>
+                            <circle cx="700" cy="450" r="26" fill="#006400"/>
+                            <circle cx="740" cy="440" r="25" fill="#228B22"/>
+                            
+                            <!-- Main fire center -->
+                            <ellipse cx="380" cy="480" rx="90" ry="50" fill="url(#fireCore)"/>
+                            <ellipse cx="390" cy="470" rx="60" ry="35" fill="#FF6347" opacity="0.9"/>
+                            <ellipse cx="370" cy="475" rx="40" ry="25" fill="#FFD700" opacity="0.8"/>
+                            
+                            <!-- Fire spreading through trees -->
+                            <ellipse cx="320" cy="460" rx="35" ry="20" fill="#FF4500" opacity="0.8"/>
+                            <ellipse cx="440" cy="465" rx="40" ry="25" fill="#FF6347" opacity="0.7"/>
+                            <ellipse cx="400" cy="445" rx="25" ry="15" fill="#FFD700" opacity="0.6"/>
+                            
+                            <!-- Burning trees -->
+                            <circle cx="320" cy="450" r="18" fill="#8B4513"/>
+                            <ellipse cx="320" cy="440" rx="12" ry="20" fill="#FF4500" opacity="0.7"/>
+                            <circle cx="380" cy="455" r="20" fill="#8B4513"/>
+                            <ellipse cx="380" cy="445" rx="15" ry="25" fill="#FF6347" opacity="0.8"/>
+                            <circle cx="420" cy="450" r="16" fill="#8B4513"/>
+                            <ellipse cx="420" cy="440" rx="10" ry="18" fill="#FFD700" opacity="0.6"/>
+                            
+                            <!-- Massive smoke column -->
+                            <ellipse cx="380" cy="350" rx="80" ry="120" fill="url(#smokeGradient)"/>
+                            <ellipse cx="360" cy="280" rx="60" ry="100" fill="#696969" opacity="0.6"/>
+                            <ellipse cx="400" cy="250" rx="70" ry="90" fill="#808080" opacity="0.5"/>
+                            <ellipse cx="380" cy="200" rx="50" ry="80" fill="#A9A9A9" opacity="0.4"/>
+                            <ellipse cx="390" cy="150" rx="40" ry="70" fill="#C0C0C0" opacity="0.3"/>
+                            <ellipse cx="385" cy="100" rx="30" ry="60" fill="#D3D3D3" opacity="0.2"/>
+                            
+                            <!-- Fire front detection perimeter -->
+                            <polygon points="250,430 450,420 480,480 320,500 280,470" fill="none" stroke="#FF0000" stroke-width="4" stroke-dasharray="15,10"/>
+                            <text x="340" y="410" font-family="monospace" font-size="14" fill="#FF0000" font-weight="bold">ACTIVE FIRE PERIMETER</text>
+                            
+                            <!-- Hot spots -->
+                            <circle cx="300" cy="465" r="8" fill="#FFFFFF" opacity="0.9"/>
+                            <circle cx="380" cy="470" r="12" fill="#FFFFFF" opacity="0.9"/>
+                            <circle cx="430" cy="460" r="7" fill="#FFFFFF" opacity="0.9"/>
+                            <circle cx="350" cy="480" r="10" fill="#FFFFFF" opacity="0.9"/>
+                            
+                            <!-- Fire detection overlay -->
+                            <rect x="20" y="20" width="180" height="110" fill="rgba(0,0,0,0.85)" rx="8"/>
+                            <text x="30" y="40" font-family="monospace" font-size="12" fill="#FF0000" font-weight="bold">FIRE DETECTION</text>
+                            <text x="30" y="55" font-family="monospace" font-size="10" fill="#FFFFFF">STATUS: ACTIVE WILDFIRE</text>
+                            <text x="30" y="70" font-family="monospace" font-size="10" fill="#FFFFFF">SIZE: 3.7 HECTARES</text>
+                            <text x="30" y="85" font-family="monospace" font-size="10" fill="#FFFFFF">GROWTH: +0.8 HA/HR</text>
+                            <text x="30" y="100" font-family="monospace" font-size="10" fill="#FFFFFF">TEMP: 1100-1400°C</text>
+                            <text x="30" y="115" font-family="monospace" font-size="10" fill="#FFFFFF">CONFIDENCE: 99.2%</text>
+                            
+                            <!-- Weather conditions -->
+                            <rect x="600" y="20" width="180" height="90" fill="rgba(0,0,0,0.85)" rx="8"/>
+                            <text x="610" y="40" font-family="monospace" font-size="12" fill="#FFA500" font-weight="bold">WEATHER DATA</text>
+                            <text x="610" y="55" font-family="monospace" font-size="10" fill="#FFFFFF">WIND: 22 km/h SW</text>
+                            <text x="610" y="70" font-family="monospace" font-size="10" fill="#FFFFFF">HUMIDITY: 12%</text>
+                            <text x="610" y="85" font-family="monospace" font-size="10" fill="#FFFFFF">TEMP: 34°C</text>
+                            <text x="610" y="100" font-family="monospace" font-size="10" fill="#FFFFFF">RISK: EXTREME</text>
+                            
+                            <!-- Evacuation zones -->
+                            <ellipse cx="380" cy="460" rx="120" ry="80" fill="none" stroke="#FFFF00" stroke-width="3" stroke-dasharray="10,5"/>
+                            <text x="300" y="380" font-family="monospace" font-size="11" fill="#FFFF00" font-weight="bold">EVACUATION ZONE</text>
+                            
+                            <!-- Aircraft deployment info -->
+                            <rect x="20" y="480" width="200" height="70" fill="rgba(0,0,0,0.85)" rx="8"/>
+                            <text x="30" y="500" font-family="monospace" font-size="11" fill="#00FF00" font-weight="bold">AIR SUPPORT</text>
+                            <text x="30" y="515" font-family="monospace" font-size="9" fill="#FFFFFF">WATER BOMBERS: EN ROUTE</text>
+                            <text x="30" y="530" font-family="monospace" font-size="9" fill="#FFFFFF">ETA: 12 MINUTES</text>
+                            <text x="30" y="545" font-family="monospace" font-size="9" fill="#FFFFFF">GROUND CREWS: STAGED</text>
+                            
+                            <!-- Crosshair targeting fire center -->
+                            <line x1="380" y1="450" x2="380" y2="490" stroke="#FF0000" stroke-width="3"/>
+                            <line x1="360" y1="470" x2="400" y2="470" stroke="#FF0000" stroke-width="3"/>
+                            <circle cx="380" cy="470" r="25" fill="none" stroke="#FF0000" stroke-width="3"/>
+                            <circle cx="380" cy="470" r="50" fill="none" stroke="#FF0000" stroke-width="2" opacity="0.6"/>
+                            
+                            <!-- Status bar -->
+                            <text x="20" y="580" font-family="monospace" font-size="13" fill="#FF0000" font-weight="bold">WILDFIRE ACTIVE | SUPPRESSION OPERATIONS INITIATED</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="humanDetectionModal" tabindex="-1" aria-labelledby="humanDetectionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content drone-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="humanDetectionModalLabel">
+                        <i class="fas fa-user"></i> Human Detection - Drone POV
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="drone-feed-container">
+                        <div class="live-indicator">
+                            <span class="live-dot"></span>
+                            🟢 LIVE
+                        </div>
+                        <svg class="drone-pov-image" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="thermalGlow1" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" style="stop-color:#FFFF00;stop-opacity:1" />
+                                    <stop offset="30%" style="stop-color:#FF8C00;stop-opacity:0.9" />
+                                    <stop offset="70%" style="stop-color:#FF4500;stop-opacity:0.7" />
+                                    <stop offset="100%" style="stop-color:#8B0000;stop-opacity:0.3" />
+                                </radialGradient>
+                                <radialGradient id="thermalGlow2" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+                                    <stop offset="30%" style="stop-color:#FFFF00;stop-opacity:0.9" />
+                                    <stop offset="70%" style="stop-color:#FF6347;stop-opacity:0.7" />
+                                    <stop offset="100%" style="stop-color:#B22222;stop-opacity:0.3" />
+                                </radialGradient>
+                            </defs>
+                            
+                            <!-- Thermal imaging background (dark/cold) -->
+                            <rect width="800" height="600" fill="#0A0A2E"/>
+                            
+                            <!-- Cold terrain variations -->
+                            <rect x="0" y="400" width="800" height="200" fill="#1E1E3F"/>
+                            <rect x="0" y="500" width="800" height="100" fill="#141428"/>
+                            
+                            <!-- Debris and structures (cooler) -->
+                            <rect x="120" y="450" width="80" height="60" fill="#2D2D4A" transform="rotate(12 160 480)"/>
+                            <rect x="200" y="420" width="100" height="40" fill="#383853" transform="rotate(-8 250 440)"/>
+                            <rect x="480" y="470" width="90" height="70" fill="#323248" transform="rotate(18 525 505)"/>
+                            <rect x="600" y="440" width="70" height="50" fill="#404060" transform="rotate(-15 635 465)"/>
+                            
+                            <!-- Collapsed building structure -->
+                            <polygon points="350,380 420,350 480,370 450,430 380,450 340,420" fill="#404060"/>
+                            <polygon points="360,390 400,370 440,385 420,420 380,430" fill="#2D2D4A"/>
+                            
+                            <!-- Human thermal signatures -->
+                            <g id="human1">
+                                <!-- Strong thermal signature -->
+                                <ellipse cx="280" cy="430" rx="35" ry="55" fill="url(#thermalGlow1)" opacity="0.9"/>
+                                <ellipse cx="280" cy="430" rx="20" ry="35" fill="#FFFF00" opacity="0.8"/>
+                                <!-- Human shape -->
+                                <circle cx="280" cy="405" r="12" fill="#FFFFFF"/>
+                                <rect x="272" y="417" width="16" height="35" fill="#FFFFFF"/>
+                                <rect x="268" y="425" width="8" height="20" fill="#FFFF00"/>
+                                <rect x="288" y="425" width="8" height="20" fill="#FFFF00"/>
+                                <rect x="274" y="452" width="6" height="18" fill="#FFFF00"/>
+                                <rect x="284" y="452" width="6" height="18" fill="#FFFF00"/>
+                            </g>
+                            
+                            <g id="human2">
+                                <!-- Medium thermal signature -->
+                                <ellipse cx="420" cy="450" rx="30" ry="50" fill="url(#thermalGlow2)" opacity="0.8"/>
+                                <ellipse cx="420" cy="450" rx="18" ry="32" fill="#FF8C00" opacity="0.7"/>
+                                <!-- Human shape -->
+                                <circle cx="420" cy="425" r="10" fill="#FFFF00"/>
+                                <rect x="414" y="435" width="12" height="30" fill="#FFFF00"/>
+                                <rect x="410" y="442" width="6" height="18" fill="#FF8C00"/>
+                                <rect x="424" y="442" width="6" height="18" fill="#FF8C00"/>
+                                <rect x="416" y="465" width="4" height="15" fill="#FF8C00"/>
+                                <rect x="422" y="465" width="4" height="15" fill="#FF8C00"/>
+                            </g>
+                            
+                            <g id="human3">
+                                <!-- Weaker thermal signature (partially obscured) -->
+                                <ellipse cx="550" cy="470" rx="25" ry="40" fill="#FF6347" opacity="0.6"/>
+                                <circle cx="550" cy="450" r="8" fill="#FF8C00"/>
+                                <rect x="546" y="458" width="8" height="24" fill="#FF8C00"/>
+                            </g>
+                            
+                            <!-- AI Detection boxes -->
+                            <rect x="245" y="375" width="70" height="90" fill="none" stroke="#00FF00" stroke-width="3" stroke-dasharray="8,4"/>
+                            <text x="250" y="370" font-family="monospace" font-size="12" fill="#00FF00" font-weight="bold">TARGET 1</text>
+                            <text x="250" y="480" font-family="monospace" font-size="10" fill="#00FF00">CONF: 98%</text>
+                            
+                            <rect x="390" y="395" width="60" height="85" fill="none" stroke="#00FF00" stroke-width="3" stroke-dasharray="8,4"/>
+                            <text x="395" y="390" font-family="monospace" font-size="12" fill="#00FF00" font-weight="bold">TARGET 2</text>
+                            <text x="395" y="495" font-family="monospace" font-size="10" fill="#00FF00">CONF: 92%</text>
+                            
+                            <rect x="525" y="430" width="50" height="70" fill="none" stroke="#FFFF00" stroke-width="2" stroke-dasharray="6,3"/>
+                            <text x="530" y="425" font-family="monospace" font-size="11" fill="#FFFF00" font-weight="bold">PARTIAL</text>
+                            <text x="530" y="515" font-family="monospace" font-size="9" fill="#FFFF00">CONF: 67%</text>
+                            
+                            <!-- Thermal scale -->
+                            <rect x="20" y="400" width="30" height="180" fill="rgba(0,0,0,0.8)" rx="5"/>
+                            <rect x="25" y="410" width="20" height="20" fill="#0A0A2E"/>
+                            <rect x="25" y="430" width="20" height="20" fill="#2D2D4A"/>
+                            <rect x="25" y="450" width="20" height="20" fill="#FF4500"/>
+                            <rect x="25" y="470" width="20" height="20" fill="#FF8C00"/>
+                            <rect x="25" y="490" width="20" height="20" fill="#FFFF00"/>
+                            <rect x="25" y="510" width="20" height="20" fill="#FFFFFF"/>
+                            <text x="55" y="425" font-family="monospace" font-size="8" fill="#FFFFFF">COLD</text>
+                            <text x="55" y="465" font-family="monospace" font-size="8" fill="#FFFFFF">WARM</text>
+                            <text x="55" y="505" font-family="monospace" font-size="8" fill="#FFFFFF">HOT</text>
+                            <text x="55" y="525" font-family="monospace" font-size="8" fill="#FFFFFF">37°C</text>
+                            
+                            <!-- Search parameters -->
+                            <rect x="600" y="20" width="180" height="100" fill="rgba(0,0,0,0.8)" rx="8"/>
+                            <text x="610" y="40" font-family="monospace" font-size="12" fill="#00FF00" font-weight="bold">THERMAL SEARCH</text>
+                            <text x="610" y="55" font-family="monospace" font-size="10" fill="#00FF00">MODE: SAR</text>
+                            <text x="610" y="70" font-family="monospace" font-size="10" fill="#00FF00">TARGETS: 3 DETECTED</text>
+                            <text x="610" y="85" font-family="monospace" font-size="10" fill="#00FF00">TEMP RANGE: 15-40°C</text>
+                            <text x="610" y="100" font-family="monospace" font-size="10" fill="#00FF00">SCAN: ACTIVE</text>
+                            
+                            <!-- Mission info -->
+                            <rect x="20" y="20" width="180" height="80" fill="rgba(0,0,0,0.8)" rx="8"/>
+                            <text x="30" y="40" font-family="monospace" font-size="11" fill="#FFFF00" font-weight="bold">SEARCH & RESCUE</text>
+                            <text x="30" y="55" font-family="monospace" font-size="10" fill="#FFFFFF">ZONE: DISASTER AREA 7</text>
+                            <text x="30" y="70" font-family="monospace" font-size="10" fill="#FFFFFF">TIME: 14:23:45</text>
+                            <text x="30" y="85" font-family="monospace" font-size="10" fill="#FFFFFF">PRIORITY: CRITICAL</text>
+                            
+                            <!-- Emergency crosshair -->
+                            <line x1="400" y1="280" x2="400" y2="320" stroke="#FF0000" stroke-width="3"/>
+                            <line x1="380" y1="300" x2="420" y2="300" stroke="#FF0000" stroke-width="3"/>
+                            <circle cx="400" cy="300" r="25" fill="none" stroke="#FF0000" stroke-width="2"/>
+                            <circle cx="400" cy="300" r="50" fill="none" stroke="#FF0000" stroke-width="1" opacity="0.5"/>
+                            
+                            <!-- Status indicators -->
+                            <text x="20" y="580" font-family="monospace" font-size="14" fill="#00FF00" font-weight="bold">HUMANS DETECTED: 3 | SAR MODE: ACTIVE</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="cameraFeedModal" tabindex="-1" aria-labelledby="cameraFeedModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content drone-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cameraFeedModalLabel">
+                        <i class="fas fa-camera"></i> Live Camera Feed - Drone POV
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="drone-feed-container">
+                        <div class="live-indicator">
+                            <span class="live-dot"></span>
+                            🟢 LIVE
+                        </div>
+                        <svg class="drone-pov-image" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#4682B4;stop-opacity:1" />
+                                </linearGradient>
+                                <radialGradient id="cloudGradient" cx="50%" cy="30%" r="40%">
+                                    <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.9" />
+                                    <stop offset="100%" style="stop-color:#E0E0E0;stop-opacity:0.6" />
+                                </radialGradient>
+                                <linearGradient id="buildingShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#A0A0A0;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#606060;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Sky with atmospheric perspective -->
+                            <rect width="800" height="600" fill="url(#skyGradient)"/>
+                            
+                            <!-- Detailed cloud formations -->
+                            <ellipse cx="120" cy="60" rx="70" ry="35" fill="url(#cloudGradient)"/>
+                            <ellipse cx="180" cy="80" rx="50" ry="25" fill="url(#cloudGradient)"/>
+                            <ellipse cx="580" cy="90" rx="90" ry="40" fill="url(#cloudGradient)"/>
+                            <ellipse cx="650" cy="110" rx="60" ry="30" fill="url(#cloudGradient)"/>
+                            <ellipse cx="350" cy="50" rx="45" ry="20" fill="url(#cloudGradient)"/>
+                            
+                            <!-- Urban landscape with realistic perspective -->
+                            <rect x="0" y="280" width="800" height="320" fill="#90B494"/>
+                            
+                            <!-- River system -->
+                            <path d="M 0 380 Q 200 390 400 385 T 800 390" stroke="#4682B4" stroke-width="25" fill="none"/>
+                            <path d="M 0 385 Q 200 395 400 390 T 800 395" stroke="#5F9EA0" stroke-width="15" fill="none"/>
+                            
+                            <!-- Bridge over river -->
+                            <rect x="350" y="375" width="100" height="20" fill="#696969"/>
+                            <rect x="360" y="370" width="8" height="30" fill="#708090"/>
+                            <rect x="380" y="370" width="8" height="30" fill="#708090"/>
+                            <rect x="400" y="370" width="8" height="30" fill="#708090"/>
+                            <rect x="420" y="370" width="8" height="30" fill="#708090"/>
+                            <rect x="440" y="370" width="8" height="30" fill="#708090"/>
+                            
+                            <!-- Major highway with realistic traffic -->
+                            <rect x="0" y="450" width="800" height="35" fill="#2F2F2F"/>
+                            <rect x="0" y="465" width="800" height="3" fill="#FFFF00" opacity="0.9"/>
+                            <rect x="0" y="472" width="800" height="3" fill="#FFFF00" opacity="0.9"/>
+                            
+                            <!-- Secondary roads with intersections -->
+                            <rect x="180" y="280" width="20" height="320" fill="#404040"/>
+                            <rect x="420" y="280" width="20" height="320" fill="#404040"/>
+                            <rect x="620" y="280" width="20" height="320" fill="#404040"/>
+                            <rect x="0" y="350" width="800" height="15" fill="#404040"/>
+                            
+                            <!-- High-rise building cluster (downtown) -->
+                            <rect x="350" y="120" width="45" height="280" fill="#B0C4DE"/>
+                            <rect x="350" y="100" width="45" height="20" fill="#8B7355"/>
+                            <rect x="355" y="140" width="8" height="12" fill="#FFD700"/>
+                            <rect x="370" y="140" width="8" height="12" fill="#FFD700"/>
+                            <rect x="385" y="140" width="8" height="12" fill="#FFD700"/>
+                            <rect x="355" y="170" width="8" height="12" fill="#FFD700"/>
+                            <rect x="370" y="170" width="8" height="12" fill="#FFD700"/>
+                            <rect x="385" y="170" width="8" height="12" fill="#FFD700"/>
+                            
+                            <rect x="410" y="140" width="50" height="260" fill="#C0C0C0"/>
+                            <rect x="410" y="120" width="50" height="20" fill="#8B4513"/>
+                            <rect x="418" y="160" width="10" height="15" fill="#4169E1"/>
+                            <rect x="435" y="160" width="10" height="15" fill="#4169E1"/>
+                            <rect x="452" y="160" width="10" height="15" fill="#4169E1"/>
+                            
+                            <rect x="480" y="160" width="40" height="240" fill="#D3D3D3"/>
+                            <rect x="480" y="140" width="40" height="20" fill="#654321"/>
+                            
+                            <!-- Office complex -->
+                            <rect x="100" y="200" width="70" height="200" fill="#DCDCDC"/>
+                            <rect x="100" y="180" width="70" height="20" fill="#8B4513"/>
+                            <rect x="108" y="220" width="12" height="18" fill="#4682B4"/>
+                            <rect x="125" y="220" width="12" height="18" fill="#4682B4"/>
+                            <rect x="142" y="220" width="12" height="18" fill="#4682B4"/>
+                            <rect x="159" y="220" width="12" height="18" fill="#4682B4"/>
+                            <rect x="108" y="250" width="12" height="18" fill="#4682B4"/>
+                            <rect x="125" y="250" width="12" height="18" fill="#4682B4"/>
+                            <rect x="142" y="250" width="12" height="18" fill="#4682B4"/>
+                            <rect x="159" y="250" width="12" height="18" fill="#4682B4"/>
+                            
+                            <!-- Residential area -->
+                            <rect x="600" y="300" width="35" height="100" fill="#F5DEB3"/>
+                            <polygon points="600,300 617.5,280 635,300" fill="#8B4513"/>
+                            <rect x="610" y="320" width="15" height="20" fill="#654321"/>
+                            
+                            <rect x="650" y="310" width="40" height="90" fill="#FFEFD5"/>
+                            <polygon points="650,310 670,290 690,310" fill="#8B4513"/>
+                            <rect x="660" y="330" width="20" height="25" fill="#654321"/>
+                            
+                            <rect x="700" y="320" width="30" height="80" fill="#F0E68C"/>
+                            <polygon points="700,320 715,305 730,320" fill="#8B4513"/>
+                            <rect x="708" y="340" width="14" height="18" fill="#654321"/>
+                            
+                            <!-- Industrial area -->
+                            <rect x="50" y="340" width="120" height="60" fill="#A9A9A9"/>
+                            <rect x="50" y="320" width="120" height="20" fill="#808080"/>
+                            <rect x="60" y="350" width="20" height="30" fill="#696969"/>
+                            <rect x="90" y="350" width="20" height="30" fill="#696969"/>
+                            <rect x="120" y="350" width="20" height="30" fill="#696969"/>
+                            <rect x="150" y="350" width="20" height="30" fill="#696969"/>
+                            
+                            <!-- Detailed traffic flow -->
+                            <rect x="120" y="455" width="18" height="10" fill="#FF0000" rx="2"/>
+                            <rect x="200" y="458" width="22" height="12" fill="#0000FF" rx="3"/>
+                            <rect x="280" y="456" width="20" height="11" fill="#FFFFFF" rx="2"/>
+                            <rect x="380" y="459" width="25" height="13" fill="#00FF00" rx="3"/>
+                            <rect x="480" y="457" width="19" height="10" fill="#FFFF00" rx="2"/>
+                            <rect x="560" y="460" width="23" height="12" fill="#FF1493" rx="3"/>
+                            <rect x="640" y="458" width="21" height="11" fill="#00CED1" rx="2"/>
+                            
+                            <!-- Parking structures -->
+                            <rect x="250" y="500" width="80" height="50" fill="#696969"/>
+                            <rect x="255" y="510" width="8" height="12" fill="#800080"/>
+                            <rect x="266" y="510" width="8" height="12" fill="#FFA500"/>
+                            <rect x="277" y="510" width="8" height="12" fill="#008000"/>
+                            <rect x="288" y="510" width="8" height="12" fill="#FF1493"/>
+                            <rect x="299" y="510" width="8" height="12" fill="#4169E1"/>
+                            <rect x="310" y="510" width="8" height="12" fill="#DC143C"/>
+                            <rect x="255" y="525" width="8" height="12" fill="#FFD700"/>
+                            <rect x="266" y="525" width="8" height="12" fill="#32CD32"/>
+                            <rect x="277" y="525" width="8" height="12" fill="#FF6347"/>
+                            
+                            <!-- Parks and recreation -->
+                            <ellipse cx="140" cy="520" rx="25" ry="20" fill="#228B22"/>
+                            <circle cx="130" cy="515" r="8" fill="#006400"/>
+                            <circle cx="150" cy="525" r="6" fill="#006400"/>
+                            <circle cx="145" cy="510" r="5" fill="#006400"/>
+                            
+                            <ellipse cx="550" cy="540" rx="35" ry="25" fill="#228B22"/>
+                            <circle cx="540" cy="535" r="10" fill="#006400"/>
+                            <circle cx="560" cy="545" r="8" fill="#006400"/>
+                            <circle cx="555" cy="530" r="7" fill="#006400"/>
+                            
+                            <!-- Sports complex -->
+                            <ellipse cx="700" cy="500" rx="40" ry="30" fill="#90EE90"/>
+                            <rect x="680" y="490" width="40" height="20" fill="#FFFFFF" opacity="0.7"/>
+                            
+                            <!-- Comprehensive flight telemetry -->
+                            <rect x="15" y="15" width="240" height="140" fill="rgba(0,0,0,0.9)" rx="10"/>
+                            <text x="25" y="35" font-family="monospace" font-size="13" fill="#00FF00" font-weight="bold">FLIGHT TELEMETRY</text>
+                            <text x="25" y="52" font-family="monospace" font-size="11" fill="#00FF00">ALT: 185m AGL / 342m MSL</text>
+                            <text x="25" y="67" font-family="monospace" font-size="11" fill="#00FF00">SPD: 31.2 km/h GS</text>
+                            <text x="25" y="82" font-family="monospace" font-size="11" fill="#00FF00">BAT: 78% (42min)</text>
+                            <text x="25" y="97" font-family="monospace" font-size="11" fill="#00FF00">GPS: 3D FIX (12 sats)</text>
+                            <text x="25" y="112" font-family="monospace" font-size="11" fill="#00FF00">WIND: 8 km/h 045°</text>
+                            <text x="25" y="127" font-family="monospace" font-size="11" fill="#00FF00">MODE: AUTO PATROL</text>
+                            <text x="25" y="142" font-family="monospace" font-size="11" fill="#00FF00">WPT: 3/7 COMPLETE</text>
+                            
+                            <!-- Enhanced navigation compass -->
+                            <circle cx="700" cy="90" r="55" fill="rgba(0,0,0,0.9)"/>
+                            <circle cx="700" cy="90" r="50" fill="none" stroke="#333" stroke-width="3"/>
+                            <line x1="700" y1="45" x2="700" y2="55" stroke="#FF0000" stroke-width="5"/>
+                            <text x="693" y="40" font-family="monospace" font-size="16" fill="#FF0000" font-weight="bold">N</text>
+                            <text x="720" y="97" font-family="monospace" font-size="12" fill="#FFFFFF">E</text>
+                            <text x="693" y="150" font-family="monospace" font-size="12" fill="#FFFFFF">S</text>
+                            <text x="675" y="97" font-family="monospace" font-size="12" fill="#FFFFFF">W</text>
+                            <line x1="700" y1="125" x2="700" y2="135" stroke="#FFFFFF" stroke-width="3"/>
+                            <line x1="655" y1="90" x2="665" y2="90" stroke="#FFFFFF" stroke-width="3"/>
+                            <line x1="735" y1="90" x2="745" y2="90" stroke="#FFFFFF" stroke-width="3"/>
+                            <text x="675" y="170" font-family="monospace" font-size="12" fill="#FFFF00" font-weight="bold">HDG: 052°</text>
+                            
+                            <!-- Camera gimbal status -->
+                            <rect x="540" y="15" width="120" height="60" fill="rgba(0,0,0,0.85)" rx="8"/>
+                            <text x="550" y="32" font-family="monospace" font-size="11" fill="#00FF00" font-weight="bold">CAMERA GIMBAL</text>
+                            <text x="550" y="47" font-family="monospace" font-size="10" fill="#FFFFFF">STATUS: STABLE</text>
+                            <text x="550" y="62" font-family="monospace" font-size="10" fill="#FFFFFF">YAW: 0° PITCH: -18°</text>
+                            
+                            <!-- Surveillance overlay -->
+                            <rect x="540" y="85" width="120" height="75" fill="rgba(0,0,0,0.85)" rx="8"/>
+                            <text x="550" y="102" font-family="monospace" font-size="11" fill="#FFA500" font-weight="bold">SURVEILLANCE</text>
+                            <text x="550" y="117" font-family="monospace" font-size="10" fill="#FFFFFF">ZOOM: 4.2x OPTICAL</text>
+                            <text x="550" y="132" font-family="monospace" font-size="10" fill="#FFFFFF">FOCUS: AUTO LOCK</text>
+                            <text x="550" y="147" font-family="monospace" font-size="10" fill="#FFFFFF">EXPOSURE: 1/500s</text>
+                            
+                            <!-- Enhanced crosshair with distance -->
+                            <line x1="400" y1="280" x2="400" y2="320" stroke="#00FF00" stroke-width="3"/>
+                            <line x1="380" y1="300" x2="420" y2="300" stroke="#00FF00" stroke-width="3"/>
+                            <circle cx="400" cy="300" r="25" fill="none" stroke="#00FF00" stroke-width="3"/>
+                            <circle cx="400" cy="300" r="50" fill="none" stroke="#00FF00" stroke-width="2" opacity="0.6"/>
+                            <circle cx="400" cy="300" r="75" fill="none" stroke="#00FF00" stroke-width="1" opacity="0.4"/>
+                            <text x="430" y="290" font-family="monospace" font-size="12" fill="#00FF00" font-weight="bold">185m</text>
+                            <text x="430" y="305" font-family="monospace" font-size="10" fill="#00FF00">TARGET LOCK</text>
+                            
+                            <!-- Recording and streaming status -->
+                            <rect x="15" y="520" width="180" height="65" fill="rgba(0,0,0,0.9)" rx="8"/>
+                            <circle cx="25" cy="540" r="8" fill="#FF0000"/>
+                            <text x="40" y="545" font-family="monospace" font-size="11" fill="#FF0000" font-weight="bold">REC 01:23:47</text>
+                            <text x="25" y="560" font-family="monospace" font-size="10" fill="#FFFFFF">4K@30fps | H.264</text>
+                            <text x="25" y="575" font-family="monospace" font-size="10" fill="#FFFFFF">STREAM: LIVE TO HQ</text>
+                            
+                            <!-- Mission status -->
+                            <text x="15" y="595" font-family="monospace" font-size="12" fill="#00FF00" font-weight="bold">PATROL MISSION ACTIVE | SECTOR 7-ALPHA</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
